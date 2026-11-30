@@ -1,0 +1,109 @@
+----------------------------------------------------
+>> raspilist
+
+ans =
+
+  1x4 table
+
+      Name         SerialNumber       PackageVersion          Status      
+    ________    __________________    ______________    __________________
+
+    "ex32pi"    "10000000efd16638"       "23.2.0"       "Upgrade required"
+
+>> 
+>> raspilist
+
+ans =
+
+  1x4 table
+
+    Name       SerialNumber       PackageVersion          Status      
+    ____    __________________    ______________    __________________
+
+    "pi"    "10000000efd16638"       "24.1.0"       "Ready to connect"
+
+----------------------------------------------------
+
+clear rpi;
+
+rpi = raspi('192.168.1.101','pi','EXINMATLAb@1301');
+
+rpi = 
+
+  raspi with properties:
+
+         DeviceAddress: '192.168.1.101'               
+                  Port: 18734                         
+             BoardName: 'Raspberry Pi 4 Model B'      
+         AvailableLEDs: {'led0'}                      
+  AvailableDigitalPins: [4,5,6,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]
+  AvailableSPIChannels: {'CE0','CE1'}                 
+     AvailableI2CBuses: {'i2c-0','i2c-1'}             
+      AvailableWebcams: {}                            
+           I2CBusSpeed: 100000                        
+AvailableCANInterfaces: {}                            
+
+----------------------------------------------------
+
+r = raspi('10000000efd16638');
+
+
+
+
+
+
+
+----------------------------------------------------
+
+
+function blinkLED() 
+    % Create a Raspberry Pi object
+    r= raspi();
+    % Blink the LED for 100 cycles
+ 
+    for count = 1:10000
+        % Turn on the LED
+        writeLED(r,"LED11", 1);
+        % Pause for 0.5 seconds
+        pause(5.5);   
+        % Turn off the LED
+        writeLED(r,"LED11", 0);
+        % Pause for 0.5 seconds
+        pause(0.5);   
+    end
+end
+
+----------------------------------------------------
+
+raspberrypi-SoGbhCP6s0
+
+raspberrypi-SoGbhCP6s0
+
+pi@raspberrypi-SoGbhCP6s0
+
+pi@matlab
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+

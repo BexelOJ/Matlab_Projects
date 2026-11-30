@@ -1,0 +1,6 @@
+Project Trawin - Session Info
+=============================
+Date/Time: 27-Aug-2025 11:57:27
+User: bexel
+MATLAB Version: 23.2.0.2485118 (R2023b) Update 6
+Project Root: D:\WorkSpace\Matlab\2025_Matlab\M_2025_08\Trawin

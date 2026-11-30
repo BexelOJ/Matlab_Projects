@@ -1,0 +1,282 @@
+----------------------------------------------------
+clear all % clear the variables in Workspace
+
+home % hides previous work
+
+----------------------------------------------------
+% Remove all variables from the current MATLAB® 
+workspace
+clear;
+
+
+% Clear all input and output from the MATLAB® 
+Command Window
+clc;
+
+----------------------------------------------------
+Matlab is case sencitive
+A and a are two different variables
+
+----------------------------------------------------
+>> iskeyword
+
+ans =
+
+  20×1 cell array
+
+    {'break'     }
+    {'case'      }
+    {'catch'     }
+    {'classdef'  }
+    {'continue'  }
+    {'else'      }
+    {'elseif'    }
+    {'end'       }
+    {'for'       }
+    {'function'  }
+    {'global'    }
+    {'if'        }
+    {'otherwise' }
+    {'parfor'    }
+    {'persistent'}
+    {'return'    }
+    {'spmd'      }
+    {'switch'    }
+    {'try'       }
+    {'while'     }
+
+------------------------------
+switch
+case
+break
+continue
+
+try
+catch
+
+if
+elseif
+else
+
+for
+while
+parfor
+
+function
+return
+classdef
+end
+
+global
+spmd
+otherwise
+persistent
+
+
+i and j by default represents complex numbers
+
+exist hello
+ans =
+
+     2
+	 
+if variable exists (as a keyword), 
+then the value would be non-zero, orelse zero (0)	 
+
+
+save myfileVariable.mat 
+% saves the workspace variables 
+in the filename.mat file
+
+----------------------------------------------------
+space = " "
+
+h = "Hello"
+w = "World"
+
+ans = h+space+w
+
+Hello World
+
+----------------------------------------------------
+Datatypes in Matlab:  (char, double, string, ) 
+
+Numeric Arrays
+characters
+Strings Arrays
+
+Tables
+Structures
+
+
+Numeric Datatypes:
+1.) Integers
+2.) Single Precision
+3.) Double Precision
+
+single(a)
+
+int8(A)
+int16(A)
+int32(A)
+
+who
+% prints the variable names
+
+whos
+%prints the varaibles name with, size, Bytes, 
+class(double, string, int8, int16, in32), 
+Attributes
+
+
+Arrays and Matrics
+
+array1 = [1 0 2 4 5] % 1*5 matrix   space
+array1 = [1,0,2,4,5] % 1*5 matrix   comma
+array2 = [1;2;3;4;5] % 5*1 matrix   semi-colon
+
+matrx1 = [1 2 3; 4 5 6; 7 8 9]
+
+ans = 
+
+1 2 3
+4 5 6
+7 8 9
+
+----------------------------------------------------
+magic(3)
+
+8 1 6
+3 5 7
+4 9 2
+
+----------------------------------------------------
+ones(5,2)  % 5 rows, 2 columns
+
+1 1
+1 1
+1 1
+1 1
+1 1
+
+ones(3)   % 3 rows , 3 columns
+
+1 1 1
+1 1 1
+1 1 1
+
+----------------------------------------------------
+zeros(5,2) % 5 rows, 2 columns
+
+0 0
+0 0
+0 0
+0 0
+0 0
+
+zeros(4) % 4 rows, 4 columns
+
+0 0 0 0 
+0 0 0 0
+0 0 0 0
+0 0 0 0
+
+----------------------------------------------------
+home
+% clear screen
+
+; (semi-colon suppress the output)
+
+b = inv(a)
+
+
+a = [1 2 3]
+
+a = a'
+
+a = [1; 2; 3]
+
+?
+
+----------------------------------------------------
+a = [4 4 4; 9 9 9]
+
+y = sqrt(a)
+
+y = 2 2 2
+    3 3 3
+	
+----------------------------------------------------
+a = [1 2 3; 1 2 3]
+
+y = sum(a)
+
+y = 2 4 6
+    	
+----------------------------------------------------
+a = [3 3; 3 3]
+
+a = 3 3
+    3 3
+
+y = a^2
+
+y = 18 18
+    18 18
+
+----------------------------------------------------
+a = [3 3; 3 3]
+
+a = 3 3
+    3 3
+
+y = a.^2
+
+y = 9 9
+    9 9
+
+----------------------------------------------------
+A = [1 2 3; 4 5 6]
+
+s = size(A);  % s = [2 3]
+rows = size(A,1) % Number of Rows = 2
+columns = size(A,2) % Numbers of Columns = 3
+
+n = numel(A); % 6, number of elements in the array
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
+----------------------------------------------------
+
+
