@@ -1,0 +1,725 @@
+raspiObj = raspberrypi('192.168.0.120','exinpi','EXINMATLAb@1301');
+raspiObj.AvailablePeripherals
+{Unrecognized method, property, or field 'AvailablePeripherals' for class 'raspberrypi'.
+} 
+configurePin(raspiObj, 'GPIO20', 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 'GPIO20', 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 'GPIO20', 0);
+{Incorrect number or types of inputs or outputs for function configurePin.
+} 
+help configurePin
+--- help for <strong>raspi/configurePin</strong> ---
+
+ <strong>raspi/configurePin</strong> - Configure GPIO pin as digital input, digital output, or PWM output
+
+    <strong>Syntax</strong>
+      configurePin(mypi,pinNumber,mode)
+      pinMode = configurePin(mypi,pinNumber)
+
+    <strong>Input Arguments</strong>
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#bvdit9u_sep_shared-mypi">mypi</a> - Connection to Raspberry Pi hardware board
+        raspi object
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#bvdit9u_sep_shared-pinNumber">pinNumber</a> - GPIO pin number
+        scalar
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#mw_117fb343-619b-4dd4-bece-f8d05b9f5a2a">mode</a> - Mode used to configure the pin
+        'DigitalInput' | 'DigitalOutput' | 'PWM' | 'Servo' | 'ArduCam' |
+        'Unset'
+
+    <strong>Output Arguments</strong>
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#bvdit9u-mode-dup1">pinMode</a> - Current configuration mode of pin
+        'DigitalInput' | 'DigitalOutput' | 'PWM' | 'Servo' | 'ArduCam' |
+        'Unset'
+
+    <strong>Examples</strong>
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#bvdit9u_sep_bt548he-20">Configure Pin as Input and Read Its Value</a>
+      <a href="matlab:web /usr/local/MATLAB/R2026b/help/raspberrypi/ref/raspi.configurepin.html#bvdit9u_sep_bt548he-22">Configure Pin as Output and Write Its Value</a>
+
+    <strong>See also</strong> <a href="matlab:help readDigitalPin -displayBanner">readDigitalPin</a>, <a href="matlab:help writeDigitalPin -displayBanner">writeDigitalPin</a>, <a href="matlab:help showPins -displayBanner">showPins</a>, <a href="matlab:help raspi -displayBanner">raspi</a>
+
+    Introduced in Raspberry Pi Blockset in R2015b
+    <a href="matlab:doc raspi/configurePin">Documentation for raspi/configurePin</a>
+    <a href="matlab:matlab.lang.internal.introspective.overloads.displayOverloads('raspi/configurePin')">Other uses of configurePin</a>
+
+configurePin(raspiObj, 20, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 20, 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 20, 0);
+{Incorrect number or types of inputs or outputs for function configurePin.
+} 
+clc
+configurePin(raspiObj, 20, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 20, 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 20, 0);
+{Incorrect number or types of inputs or outputs for function configurePin.
+} 
+class(raspiObj)
+
+which configurePin -all
+
+methods(raspiObj)
+
+ans =
+
+    'raspberrypi'
+
+/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/raspi.m                                                 % raspi method
+/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller.m       % raspi.internal.RaspiHWSDKController method
+/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller_base.m  % matlabshared.hwsdk.controller_base method
+/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/+raspi/+internal/IOServerBase.p                         % raspi.internal.RaspiDesktop method
+
+Methods for class raspberrypi:
+
+addToRunOnBoot         isModelRunning         loadModel              runModel               stopModel              
+deleteFile             killApplication        openShell              runROSNode             stopROSNode            
+dir                    killProcess            putFile                startDashboardBrowser  stoproscore            
+getFile                listAudioDevices       removeRunOnBoot        startroscore           system                 
+getRunOnBoot           loadExecutable         runExecutable          stopExecutable         
+
+<a href="matlab: methods handle">Methods</a> of raspberrypi inherited from <a href="matlab:helpPopup('handle')">handle</a>.
+
+class(raspiObj)
+
+which configurePin -all
+
+methods(raspiObj)
+
+ans =
+
+    'raspberrypi'
+
+/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/raspi.m      clear raspiObj
+
+raspiObj = raspi('192.168.0.120','exinpi','YOUR_PI_PASSWORD');
+
+class(raspiObj)clc                                           % raspi method
+/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller.m       % raspi.internal.RaspiHWSDKController method
+/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller_base.m  % matlabshared.hwsdk.controller_base method
+/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/+raspi/+internal/IOServerBase.p                         % raspi.internal.RaspiDesktop method
+
+Methods for class raspberrypi:
+
+addToRunOnBoot         isModelRunning         loadModel              runModel               stopModel              
+deleteFile             killApplication        openShell              runROSNode             stopROSNode            
+dir                    killProcess            putFile                startDashboardBrowser  stoproscore            
+getFile                listAudioDevices       removeRunOnBoot        startroscore           system                 
+getRunOnBoot           loadExecutable         runExecutable          stopExecutable         
+
+Methods of raspberrypi inherited from handle.
+
+ ans =
+      ↑
+{Error: Unexpected end of line. Check for missing or extra characters.
+} 
+clc
+clear raspiObj
+
+raspiObj = raspi('192.168.0.120','exinpi','EXINMATLAb@1301');
+
+class(raspiObj)
+{Operation terminated by user during rpiutils.internal.ssh2client/execute
+
+
+In raspi.internal.RaspiBase/getAvailableWebcams
+
+In raspi.internal.RaspiBase/getAvailablePeripherals
+
+In raspi.internal.RaspiHWSDKController/initHardwareHook
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('matlabshared.hwsdk.controller/initHardware', '/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller.m', 362)" style="font-weight:bold">matlabshared.hwsdk.controller/initHardware</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/matlab/hardware/shared/hwsdk/+matlabshared/+hwsdk/controller.m',362,0)">line 362</a>)
+                initHardwareHook(obj);
+                ^^^^^^^^^^^^^^^^^^^^^
+In raspi.internal.RaspiHWSDKController
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('raspi', '/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/raspi.m', 31)" style="font-weight:bold">raspi</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/rpib/raspiML/raspi.m',31,0)">line 31</a>)
+                obj.RaspiController = raspi.internal.RaspiHWSDKController(varargin{:});
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+clear raspiObj
+raspiObj = raspi('192.168.0.120','exinpi','EXINMATLAb@1301');
+class(raspiObj)
+
+ans =
+
+    'raspi'
+
+raspiObj.AvailableDigitalPins
+
+ans =
+
+     4     5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21    22    23    24    25    26    27
+
+configurePin(raspiObj, 20, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 20, 1);
+pause(2);
+
+writeDigitalPin(raspiObj, 20, 0);
+configurePin(raspiObj, 20, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 20, 1);
+pause(2);
+
+writeDigitalPin(raspiObj, 20, 0);
+clear raspiObj
+clear raspiObj
+clc
+configurePin(raspiObj, 12, 'DigitalOutput');
+configurePin(raspiObj, 17, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 12, 1);
+writeDigitalPin(raspiObj, 17, 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 12, 0);
+writeDigitalPin(raspiObj, 17, 0);
+{Unrecognized function or variable 'raspiObj'.
+} 
+writeDigitalPin(raspiObj, 17, 0);
+Unrecognized function or variable 'raspiObj'.
+ 
+{Unrecognized function or variable 'raspiObj'.
+} 
+clc
+raspiObj = raspi('192.168.0.120', 'exinpi', 'EXINMATLAb@1301');
+configurePin(raspiObj, 12, 'DigitalOutput');
+configurePin(raspiObj, 17, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 12, 1);
+writeDigitalPin(raspiObj, 17, 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 12, 0);
+writeDigitalPin(raspiObj, 17, 0);
+configurePin(raspiObj, 12, 'DigitalOutput');
+configurePin(raspiObj, 17, 'DigitalOutput');
+
+writeDigitalPin(raspiObj, 12, 1);
+writeDigitalPin(raspiObj, 17, 1);
+
+pause(2);
+
+writeDigitalPin(raspiObj, 12, 0);
+writeDigitalPin(raspiObj, 17, 0);
+MATLAB_blink_program
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_program', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m', 6)" style="font-weight:bold">MATLAB_blink_program</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',6,0)">line 6</a>)
+Error connecting to SSH server at 192.168.0.120
+} 
+MATLAB_blink_program
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_program', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m', 6)" style="font-weight:bold">MATLAB_blink_program</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',6,0)">line 6</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+MATLAB_blink_program
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_program', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m', 7)" style="font-weight:bold">MATLAB_blink_program</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',7,0)">line 7</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+MATLAB_blink_program
+MATLAB_blink_program
+MATLAB_blink_program
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_program', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m', 5)" style="font-weight:bold">MATLAB_blink_program</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',5,0)">line 5</a>)
+Error connecting to SSH server at 192.168.0.120
+} 
+MATLAB_blink_program
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_program', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m', 5)" style="font-weight:bold">MATLAB_blink_program</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',5,0)">line 5</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',19,1)">19  </a>    writeDigitalPin(raspiObj, 12, 0);
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',20,1)">20  </a>    end
+3 blink cycles completed!
+MATLAB_blink_program
+<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_program.m',20,1)">20  </a>    end
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clear raspiObj;
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+clear
+mypi = raspi('192.168.0.120', 'exinpi', 'EXINMATLAb@1301');
+cfg = coder.config('exe');
+
+cfg.Hardware = coder.hardware('Raspberry Pi');
+% Check supported hardware targets
+hwlist = coder.hardware();
+disp(hwlist);
+
+% Reuse the existing Raspberry Pi connection
+mypi = raspi;
+
+% Confirm connection and board
+disp(mypi);
+  Columns 1 through 4
+
+    {'ARM Cortex-M3 (Q…'}    {'ARM Cortex-M4 (M…'}    {'ARM Cortex-M55 (…'}    {'ARM Cortex-M7 (M…'}
+
+  Columns 5 through 7
+
+    {'Raspberry Pi'}    {'Raspberry Pi (64…'}    {'MATLAB Host Comp…'}
+
+{MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new
+connection, clear the existing object.
+} 
+cfg = coder.config('exe', 'ecoder', true);
+
+cfg.Hardware = coder.hardware('Raspberry Pi (64-bit)');
+{Error using coder.hardware
+Expected input to match one of these values:
+
+'ARM Cortex-M3 (QEMU)', 'ARM Cortex-M4 (MPS2)', 'ARM Cortex-M55 (MPS3)', 'ARM Cortex-M7 (MPS2)',
+'Raspberry Pi', 'Raspberry Pi (64bit)'
+
+The input, 'Raspberry Pi (64-bit)', did not match any of the valid values.
+} 
+cfg.Hardware = coder.hardware('Raspberry Pi (64bit)');
+disp(cfg.Hardware);
+  <a href="matlab:helpPopup('coder.Hardware')" style="font-weight:bold">Hardware</a> with properties:
+
+                   Name: 'Raspberry Pi (64bit)'
+           CPUClockRate: 1000
+    EnableParallelBuild: 1
+        EnableRunOnBoot: 0
+               BuildDir: '/home/exinpi'
+               Username: 'exinpi'
+               Password: '***************'
+          DeviceAddress: '192.168.0.120'
+
+which MATLAB_blink_coder
+/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m
+codegen -config cfg MATLAB_blink_coder -args {mypi}
+{Error using codegen
+Code generation failed.
+Use <a href="matlab: help('codegen')">help codegen</a> for more information on using this command.
+
+Caused by:
+    Function input at args{1} does not have a valid type.
+        Class raspi is not supported by coder.Type as it is a handle class.
+} 
+codegen -config cfg MATLAB_blink_coder -args {mypi}
+{Error using codegen
+Code generation failed.
+Use <a href="matlab: help('codegen')">help codegen</a> for more information on using this command.
+
+Caused by:
+    Function input at args{1} does not have a valid type.
+        Class raspi is not supported by coder.Type as it is a handle class.
+} 
+board = targetHardware('Raspberry Pi (64bit)');
+
+board.DeviceAddress = '192.168.0.120';
+board.Username = 'exinpi';
+board.Password = 'YOUR_PI_PASSWORD';
+
+disp(board);
+{Operation terminated by user during slCustomizer.staticRefresh
+
+
+In sl_refresh_customizations
+
+In codertarget.targethardware.getRegisteredTargetHardware
+
+In codertarget.targethardware.getTargetHardwareFromName
+
+In codertarget.targethardware.getTargetHardware
+
+In codertarget.attributes.getTargetHardwareAttributesForHardwareName
+
+In coder.matlabtarget.internal.customizeExampleMain
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('targetHardware', '/usr/local/MATLAB/R2026b/toolbox/target/codertarget/targetHardware.m', 34)" style="font-weight:bold">targetHardware</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026b/toolbox/target/codertarget/targetHardware.m',34,0)">line 34</a>)
+            obj.customMainObj = coder.matlabtarget.internal.customizeExampleMain(obj.CoderConfig);
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+clc
+board = targetHardware('Raspberry Pi (64bit)');
+
+board.DeviceAddress = '192.168.0.120';
+board.Username = 'exinpi';
+board.Password = 'EXINMATLAb@1301';
+
+disp(board);
+<a href="matlab:helpPopup('targetHardware')" style="font-weight:bold">targetHardware</a> with properties:
+
+               Name: 'Raspberry Pi (64bit)'
+      DeviceAddress: '192.168.0.120'
+           Username: 'exinpi'
+           Password: '***************'
+           BuildDir: '/home/exinpi'
+    EnableRunOnBoot: 0
+        BuildAction: 'Build, load, and run'
+        CoderConfig: [1×1 coder.CodeConfig]
+
+deploy(board, 'MATLAB_blink_coder');
+Code generation successful: <a href="matlab: open('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/codegen/exe/MATLAB_blink_coder/html/report.mldatx');">View report</a>
+
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink'
+
+MATLAB_blink_coder
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_coder', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m', 7)" style="font-weight:bold">MATLAB_blink_coder</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m',7,0)">line 7</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+clear r
+MATLAB_blink_coder
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_coder', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m', 7)" style="font-weight:bold">MATLAB_blink_coder</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m',7,0)">line 7</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+clear raspiObj
+MATLAB_blink_coder
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_coder', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m', 7)" style="font-weight:bold">MATLAB_blink_coder</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m',7,0)">line 7</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace. To create a new connection, clear the existing object.
+} 
+MATLAB_blink_coder
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_coder', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m', 8)" style="font-weight:bold">MATLAB_blink_coder</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MATLAB_blink/MATLAB_blink_coder.m',8,0)">line 8</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in
+your workspace. To create a new connection, clear the existing object.
+} 
+clear mypi
+MATLAB_blink_coder
+cd /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12'
+
+cd Rpi_20261215_Matlab_blink/
+ls
+MATLAB_blink_program.m
+
+MATLAB_blink_program
+3 blink cycles completed!
+MATLAB_blink_program
+3 blink cycles completed!
+clc
+a = RaspberryPiManager.getInstance();
+b = RaspberryPiManager.getInstance();
+
+isequal(a, b)
+{Unable to resolve the name 'RaspberryPiManager.getInstance'.
+} 
+cd ..
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab'
+
+cd M_2026_12/Rpi_20261215_MatlabCoder_blink/
+a = RaspberryPiManager.getInstance();
+b = RaspberryPiManager.getInstance();
+
+isequal(a, b)
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 12)" style="font-weight:bold">RaspberryPiManager</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',12,0)">line 12</a>)
+Error connecting to SSH server at 192.168.0.120
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager.getInstance', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 29)" style="font-weight:bold">RaspberryPiManager.getInstance</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',29,0)">line 29</a>)
+                instance = RaspberryPiManager();
+                           ^^^^^^^^^^^^^^^^^^^^
+} 
+ls -l
+total 140
+-rw-rw-r-- 1 bexin bexin  9981 Dec 15 21:29 MATLAB_Coder_Raspberry_Pi_Guide.md
+-rw-rw-r-- 1 bexin bexin 82688 Dec 15 21:17 MATLAB_blink_coder.elf
+-rw-rw-r-- 1 bexin bexin   357 Dec 15 22:16 MATLAB_blink_coder.m
+-rw-rw-r-- 1 bexin bexin   945 Dec 15 21:47 RaspberryPiManager.m
+-rw-rw-r-- 1 bexin bexin   201 Dec 15 21:22 cmd.md
+drwxrwxr-x 3 bexin bexin  4096 Dec 15 21:16 codegen
+-rw-rw-r-- 1 bexin bexin 21988 Dec 15 22:16 diary
+
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink'
+
+ls
+MATLAB_Coder_Raspberry_Pi_Guide.md  MATLAB_blink_coder.m  cmd.md   diary
+MATLAB_blink_coder.elf		    RaspberryPiManager.m  codegen
+
+fileattrib('MATLAB_blink_coder.m')
+fileattrib('RaspberryPiManager.m')
+
+            Name: '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/MATLAB_blink_coder.m'
+         archive: NaN
+          system: NaN
+          hidden: NaN
+       directory: 0
+        UserRead: 1
+       UserWrite: 1
+     UserExecute: 0
+       GroupRead: 1
+      GroupWrite: 1
+    GroupExecute: 0
+       OtherRead: 1
+      OtherWrite: 0
+    OtherExecute: 0
+
+
+            Name: '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m'
+         archive: NaN
+          system: NaN
+          hidden: NaN
+       directory: 0
+        UserRead: 1
+       UserWrite: 1
+     UserExecute: 0
+       GroupRead: 1
+      GroupWrite: 1
+    GroupExecute: 0
+       OtherRead: 1
+      OtherWrite: 0
+    OtherExecute: 0
+
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink'
+
+a = RaspberryPiManager.getInstance();
+b = RaspberryPiManager.getInstance();
+
+isequal(a, b)
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 12)" style="font-weight:bold">RaspberryPiManager</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',12,0)">line 12</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace.
+To create a new connection, clear the existing object.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager.getInstance', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 29)" style="font-weight:bold">RaspberryPiManager.getInstance</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',29,0)">line 29</a>)
+                instance = RaspberryPiManager();
+                           ^^^^^^^^^^^^^^^^^^^^
+} 
+clear workspace
+a = RaspberryPiManager.getInstance();
+b = RaspberryPiManager.getInstance();
+
+isequal(a, b)
+
+ans =
+
+  <a href="matlab:helpPopup('logical')" style="font-weight:bold">logical</a>
+
+   1
+
+a.configureLEDs();
+
+a.ledWrite(17, 1);
+pause(2);
+a.ledWrite(17, 0);
+a.configureLEDs();
+
+a.ledWrite(17, 1);
+pause(2);
+a.ledWrite(17, 0);
+a.configureLEDs();
+
+a.ledWrite(17, 1);
+pause(2);
+a.ledWrite(17, 0);
+clear
+internal.matlab.datatoolsservices.VariableUtils.saveWorkspace
+a = RaspberryPiManager.getInstance();
+b = RaspberryPiManager.getInstance();
+
+isequal(a, b)
+
+ans =
+
+  <a href="matlab:helpPopup('logical')" style="font-weight:bold">logical</a>
+
+   1
+
+clc
+pause(2);
+clc
+whos
+  Name      Size            Bytes  Class                 Attributes
+
+  a         1x1                 8  RaspberryPiManager              
+  ans       1x1                 1  logical                         
+  b         1x1                 8  RaspberryPiManager              
+
+isequal(a, b)
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('isequal')" style="font-weight:bold">isequal</a>
+Error: <a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',35,5)">File: RaspberryPiManager.m Line: 35 Column: 5</a>
+Illegal use of reserved keyword "methods".
+} 
+dbtype RaspberryPiManager 1:60
+
+1     classdef RaspberryPiManager < handle
+2     
+3         properties (Access = private)
+4             Pi
+5         end
+6     
+7         methods (Access = private)
+8     
+9             function obj = RaspberryPiManager()
+10    
+11                % Find an existing Raspberry Pi connection
+12                vars = evalin('base', 'whos');
+13    
+14                idx = find(strcmp({vars.class}, 'raspi'), 1);
+15    
+16                if isempty(idx)
+17    
+18                    % Create a new Raspberry Pi connection
+19                    obj.Pi = raspi( ...
+20                        '192.168.0.120', ...
+21                        'exinpi', ...
+22                        'EXINMATLAb@1301');
+23    
+24                    assignin('base', 'mypi', obj.Pi);
+25    
+26                else
+27    
+28                    % Reuse the existing connection
+29                    obj.Pi = evalin('base', vars(idx).name);
+30    
+31                end
+32    
+33        end
+34    
+35        methods (Static)
+36    
+37            function obj = getInstance()
+38    
+39                persistent instance
+40    
+41                if isempty(instance) || ~isvalid(instance)
+42    
+43                    instance = RaspberryPiManager();
+44    
+45                end
+46    
+47                obj = instance;
+48    
+49            end
+50    
+51        end
+52    
+53        methods
+54    
+55            function configureLEDs(obj)
+56    
+57                configurePin(obj.Pi, 12, 'DigitalOutput');
+58                configurePin(obj.Pi, 17, 'DigitalOutput');
+59    
+60            end
+clc
+isequal(a, b)
+
+ans =
+
+  <a href="matlab:helpPopup('logical')" style="font-weight:bold">logical</a>
+
+   1
+
+properties(a)
+
+No properties for class RaspberryPiManager.
+
+mc = metaclass(a);
+{mc.PropertyList.Name}'
+
+ans =
+
+  1×1 <a href="matlab:helpPopup('cell')" style="font-weight:bold">cell</a> array
+
+    {'Pi'}
+
+a.Pi = [];
+{Setting the 'Pi' property of class '<a href="matlab:doc RaspberryPiManager">RaspberryPiManager</a>' is not supported.
+} 
+pwd
+
+ans =
+
+    '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink'
+
+RaspberryPiManager
+{Cannot access method 'RaspberryPiManager' in class 'RaspberryPiManager'.
+} 
+MATLAB_blink_coder
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 19)" style="font-weight:bold">RaspberryPiManager</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',19,0)">line 19</a>)
+MATLAB connection to Raspberry Pi 4 Model B at 192.168.0.120 exists in your workspace.
+To create a new connection, clear the existing object.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('RaspberryPiManager.getInstance', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m', 44)" style="font-weight:bold">RaspberryPiManager.getInstance</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/RaspberryPiManager.m',44,0)">line 44</a>)
+                instance = RaspberryPiManager();
+                           ^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('MATLAB_blink_coder', '/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/MATLAB_blink_coder.m', 3)" style="font-weight:bold">MATLAB_blink_coder</a> (<a href="matlab: opentoline('/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/Rpi_20261215_MatlabCoder_blink/MATLAB_blink_coder.m',3,0)">line 3</a>)
+piManager = RaspberryPiManager.getInstance();
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
