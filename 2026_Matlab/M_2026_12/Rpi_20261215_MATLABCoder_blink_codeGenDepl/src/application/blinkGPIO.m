@@ -10,7 +10,7 @@ configurePin(r, 12, 'DigitalOutput');
 configurePin(r, 17, 'DigitalOutput');
 
 % Blink both LEDs five times
-for k = 1:5
+for k = 1:3
 
     writeDigitalPin(r, 12, 1);
     writeDigitalPin(r, 17, 1);
