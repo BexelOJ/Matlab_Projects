@@ -1,0 +1,50 @@
+MW_ArduinoHWInit.o: \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/MW_ArduinoHWInit.cpp \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WCharacter.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WString.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/HardwareSerial.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Stream.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Print.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Printable.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/USBAPI.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/io_wrappers.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/peripheralIncludes.h \
+ /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/rtwtypes.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/include/MW_ArduinoHWInit.h
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WCharacter.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/WString.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/HardwareSerial.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Stream.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Print.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Printable.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/USBAPI.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/io_wrappers.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include/peripheralIncludes.h:
+
+/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/rtwtypes.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/include/MW_ArduinoHWInit.h:

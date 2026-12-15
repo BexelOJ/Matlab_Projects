@@ -2,8 +2,8 @@
 ## Makefile generated for component 'sim_20261212_signal_01'. 
 ## 
 ## Makefile     : sim_20261212_signal_01.mk
-## Generated on : Sat Dec 12 22:49:51 2026
-## Final product: $(RELATIVE_PATH_TO_ANCHOR)/sim_20261212_signal_01
+## Generated on : Sun Dec 13 14:42:13 2026
+## Final product: $(RELATIVE_PATH_TO_ANCHOR)/sim_20261212_signal_01.elf
 ## Product type : executable
 ## 
 ###########################################################################
@@ -25,17 +25,19 @@ START_DIR                 = /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_
 SOLVER                    = 
 SOLVER_OBJ                = 
 CLASSIC_INTERFACE         = 0
-TGT_FCN_LIB               = ISO_C
+TGT_FCN_LIB               = None
 MODEL_HAS_DYNAMICALLY_LOADED_SFCNS = 0
 RELATIVE_PATH_TO_ANCHOR   = ..
-C_STANDARD_OPTS           = -fwrapv
-CPP_STANDARD_OPTS         = -fwrapv
+SLIB_PATH                 = /home/bexin/Documents/MATLAB/R2026b/ArduinoStaticLibrary/ArduinoUno/FasterRuns
+SSLIB_PATH                = /home/bexin/Documents/MATLAB/R2026b/ArduinoStaticLibrary/ArduinoUno/FasterRuns
+C_STANDARD_OPTS           = 
+CPP_STANDARD_OPTS         = 
 
 ###########################################################################
 ## TOOLCHAIN SPECIFICATIONS
 ###########################################################################
 
-# Toolchain Name:          GNU gcc/g++ | gmake (64-bit Linux)
+# Toolchain Name:          Arduino AVR
 # Supported Version(s):    
 # ToolchainInfo Version:   2026b
 # Specification Revision:  1.0
@@ -44,21 +46,26 @@ CPP_STANDARD_OPTS         = -fwrapv
 # Macros assumed to be defined elsewhere
 #-------------------------------------------
 
-# C_STANDARD_OPTS
-# CPP_STANDARD_OPTS
+# ARDUINO_ROOT
+# ARDUINO_PORT
+# ARDUINO_MCU
+# ARDUINO_BAUD
+# ARDUINO_PROTOCOL
+# ARDUINO_F_CPU
 
 #-----------
 # MACROS
 #-----------
 
-WARN_FLAGS         = -Wall -W -Wwrite-strings -Winline -Wstrict-prototypes -Wnested-externs -Wpointer-arith -Wcast-align -Wno-stringop-overflow
-WARN_FLAGS_MAX     = $(WARN_FLAGS) -Wcast-qual -Wshadow
-CPP_WARN_FLAGS     = -Wall -W -Wwrite-strings -Winline -Wpointer-arith -Wcast-align -Wno-stringop-overflow
-CPP_WARN_FLAGS_MAX = $(CPP_WARN_FLAGS) -Wcast-qual -Wshadow
+PRODUCT_HEX      = $(RELATIVE_PATH_TO_ANCHOR)/$(PRODUCT_NAME).hex
+PRODUCT_BIN      = $(RELATIVE_PATH_TO_ANCHOR)/$(PRODUCT_NAME).eep
+ARDUINO_TOOLS    = $(ARDUINO_AVR_ROOT)/tools/avr-gcc/$(AVR_GCC_LIB_VERSION)/bin
+ELF2EEP_OPTIONS  = -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0
+DOWNLOAD_ARGS    =  >tmp.trash 2>&1 -P$(ARDUINO_PORT) -V -q -q -q -q -F -C$(ARDUINO_ROOT)/hardware/tools/avr/etc/avrdude.conf -p$(ARDUINO_MCU) -c$(ARDUINO_PROTOCOL) -b$(ARDUINO_BAUD) -D -Uflash:w:
 
 TOOLCHAIN_SRCS = 
 TOOLCHAIN_INCS = 
-TOOLCHAIN_LIBS = 
+TOOLCHAIN_LIBS = -lm -lcore
 
 FORMAT_FOR_ECHO_SH               = ""'$1'
 FORMAT_FOR_ECHO                  = $(FORMAT_FOR_ECHO_SH)
@@ -89,32 +96,50 @@ ESCAPE_SPECIAL_CHARS             = $(strip $(subst $(CLOSE_PAREN),\$(CLOSE_PAREN
 # BUILD TOOL COMMANDS
 #------------------------
 
-# C Compiler: GNU C Compiler
-CC = gcc
+# Assembler: Arduino AVR Assembler
+AS_PATH = $(ARDUINO_TOOLS)
+AS = "$(AS_PATH)/avr-gcc"
 
-# Linker: GNU Linker
-LD = g++
+# C Compiler: Arduino AVR C Compiler
+CC_PATH = $(ARDUINO_TOOLS)
+CC = "$(CC_PATH)/avr-gcc"
 
-# C++ Compiler: GNU C++ Compiler
-CPP = g++
+# Linker: Arduino AVR Linker
+LD_PATH = $(ARDUINO_TOOLS)
+LD = "$(LD_PATH)/avr-gcc"
 
-# C++ Linker: GNU C++ Linker
-CPP_LD = g++
+# C++ Compiler: Arduino AVR C++ Compiler
+CPP_PATH = $(ARDUINO_TOOLS)
+CPP = "$(CPP_PATH)/avr-g++"
 
-# Archiver: GNU Archiver
-AR = ar
+# C++ Linker: Arduino AVR C++ Linker
+CPP_LD_PATH = $(ARDUINO_TOOLS)
+CPP_LD = "$(CPP_LD_PATH)/avr-gcc"
+
+# Archiver: Arduino AVR Archiver
+AR_PATH = $(ARDUINO_TOOLS)
+AR = "$(AR_PATH)/avr-ar"
 
 # MEX Tool: MEX Tool
 MEX_PATH = $(MATLAB_ARCH_BIN)
 MEX = "$(MEX_PATH)/mex"
 
+# Binary Converter: Binary Converter
+OBJCOPY_PATH = $(ARDUINO_TOOLS)
+OBJCOPY = "$(OBJCOPY_PATH)/avr-objcopy"
+
+# Hex Converter: Hex Converter
+OBJCOPY_PATH = $(ARDUINO_TOOLS)
+OBJCOPY = "$(OBJCOPY_PATH)/avr-objcopy"
+
 # Download: Download
-DOWNLOAD =
+DOWNLOAD_PATH = $(ARDUINO_TOOLS)
+DOWNLOAD = "$(DOWNLOAD_PATH)/avrdude"
 
 # Execute: Execute
 EXECUTE = $(PRODUCT)
 
-# Builder: GMAKE Utility
+# Builder: Make Tool
 MAKE_PATH = %MATLAB%/bin/glnxa64
 MAKE = "$(MAKE_PATH)/gmake"
 
@@ -123,6 +148,8 @@ MAKE = "$(MAKE_PATH)/gmake"
 # Directives/Utilities
 #-------------------------
 
+ASDEBUG             = -g
+AS_OUTPUT_FLAG      = -o
 CDEBUG              = -g
 C_OUTPUT_FLAG       = -o
 LDDEBUG             = -g
@@ -134,33 +161,54 @@ OUTPUT_FLAG         = -o
 ARDEBUG             =
 STATICLIB_OUTPUT_FLAG =
 MEX_DEBUG           = -g
-RM                  = @rm -f
-ECHO                = @echo
-MV                  = @mv
+RM                  =
+ECHO                = echo
+MV                  =
 RUN                 =
 
-#----------------------------------------
-# "Faster Builds" Build Configuration
-#----------------------------------------
+#--------------------------------------
+# "Faster Runs" Build Configuration
+#--------------------------------------
 
-ARFLAGS              = ruvs
-CFLAGS               = -c $(C_STANDARD_OPTS) -fPIC \
-                       -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow \
-                       -O0
-CPPFLAGS             = -c $(CPP_STANDARD_OPTS) -fPIC \
-                       -Wno-error=incompatible-pointer-types -Wno-error=stringop-overflow \
-                       -O0
-CPP_LDFLAGS          =
-CPP_SHAREDLIB_LDFLAGS  = -shared -Wl,--no-undefined
-DOWNLOAD_FLAGS       =
+ARFLAGS              = rcs
+ASFLAGS              = -MMD -MP -MF"$(@:%.o=%.dep)" -MT"$@"  \
+                       -Wall \
+                       -x assembler-with-cpp \
+                       $(ASFLAGS_ADDITIONAL) \
+                       $(DEFINES) \
+                       $(INCLUDES) \
+                       -c
+OBJCOPYFLAGS_BIN     = $(ELF2EEP_OPTIONS) $(PRODUCT) $(PRODUCT_BIN)
+CFLAGS               = -std=gnu11  \
+                       -c \
+                       -w \
+                       -ffunction-sections \
+                       -fdata-sections  \
+                       -MMD \
+                       -DARDUINO=10801  \
+                       -MMD -MP -MF"$(@:%.o=%.dep)" -MT"$@"  \
+                       -Os
+CPPFLAGS             = -std=gnu++11 -fpermissive -fno-exceptions -fno-threadsafe-statics  \
+                       -c \
+                       -w \
+                       -ffunction-sections \
+                       -fdata-sections  \
+                       -MMD \
+                       -DARDUINO=10801  \
+                       -MMD -MP -MF"$(@:%.o=%.dep)" -MT"$@"  \
+                       -Os
+CPP_LDFLAGS          =  -w -Os -Wl,--gc-sections,--relax
+CPP_SHAREDLIB_LDFLAGS  =
+DOWNLOAD_FLAGS       = $(DOWNLOAD_ARGS)$(PRODUCT_HEX):i
 EXECUTE_FLAGS        =
-LDFLAGS              =
+OBJCOPYFLAGS_HEX     = -O ihex -R .eeprom $(PRODUCT) $(PRODUCT_HEX)
+LDFLAGS              =  -w -Os -Wl,--gc-sections,--relax
 MEX_CPPFLAGS         =
 MEX_CPPLDFLAGS       =
 MEX_CFLAGS           =
 MEX_LDFLAGS          =
-MAKE_FLAGS           = -j $(MAX_MAKE_JOBS) -l $(MAX_MAKE_LOAD_AVG) -f $(MAKEFILE)
-SHAREDLIB_LDFLAGS    = -shared -Wl,--no-undefined
+MAKE_FLAGS           = -f $(MAKEFILE)
+SHAREDLIB_LDFLAGS    =
 
 
 
@@ -168,7 +216,7 @@ SHAREDLIB_LDFLAGS    = -shared -Wl,--no-undefined
 ## OUTPUT INFO
 ###########################################################################
 
-PRODUCT = $(RELATIVE_PATH_TO_ANCHOR)/sim_20261212_signal_01
+PRODUCT = $(RELATIVE_PATH_TO_ANCHOR)/sim_20261212_signal_01.elf
 PRODUCT_TYPE = "executable"
 BUILD_TYPE = "Top-Level Standalone Executable"
 
@@ -176,7 +224,7 @@ BUILD_TYPE = "Top-Level Standalone Executable"
 ## INCLUDE PATHS
 ###########################################################################
 
-INCLUDES_BUILDINFO = -I$(START_DIR) -I$(START_DIR)/sim_20261212_signal_01_ert_rtw -I$(MATLAB_ROOT)/extern/include -I$(MATLAB_ROOT)/simulink/include -I$(MATLAB_ROOT)/rtw/c/src -I$(MATLAB_ROOT)/rtw/c/src/ext_mode/common -I$(MATLAB_ROOT)/rtw/c/ert
+INCLUDES_BUILDINFO = -I$(START_DIR) -I/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include -I$(START_DIR)/sim_20261212_signal_01_ert_rtw -I$(MATLAB_ROOT)/extern/include -I$(MATLAB_ROOT)/simulink/include -I$(MATLAB_ROOT)/rtw/c/src -I$(MATLAB_ROOT)/rtw/c/src/ext_mode/common -I$(MATLAB_ROOT)/rtw/c/ert -I$(ARDUINO_AVR_ROOT)/hardware/avr/$(AVR_LIB_VERSION)/cores/arduino -I$(ARDUINO_AVR_ROOT)/hardware/avr/$(AVR_LIB_VERSION)/variants/standard -I/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/include -I/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include -I$(ARDUINO_AVR_ROOT)/tools/avr-gcc/$(AVR_GCC_LIB_VERSION)/avr/include
 
 INCLUDES = $(INCLUDES_BUILDINFO)
 
@@ -184,18 +232,20 @@ INCLUDES = $(INCLUDES_BUILDINFO)
 ## DEFINES
 ###########################################################################
 
+DEFINES_ = -D__MW_TARGET_USE_HARDWARE_RESOURCES_H__ -DMW_TIMERID=1 -DMW_PRESCALAR=1024 -DMW_TIMERCOUNT=49911 -DMW_SCHEDULERCOUNTER=1 -DARDUINO_NUM_SERIAL_PORTS=1 -DARDUINO_SERIAL_RECEIVE_BUFFER_SIZE=64 -D_RTT_BAUDRATE_SERIAL0_=9600 -D_RTT_CONFIG_SERIAL0_=SERIAL_8N1 -D_RTT_ANALOG_REF_=0 -DMW_NUM_PINS=20 -D_RTT_EXTMODE_BAUDRATE_=115200 -D_ONBOARD_EEPROM_SIZE_=1024
 DEFINES_BUILD_ARGS = -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DTERMFCN=0 -DONESTEPFCN=1 -DMAT_FILE=0 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0
 DEFINES_CUSTOM = 
 DEFINES_OPTS = -DTID01EQ=0
+DEFINES_SKIPFORSIL = -DXCP_CUSTOM_PLATFORM -DEXIT_FAILURE=1 -DEXTMODE_DISABLEPRINTF -DEXTMODE_DISABLETESTING -DEXTMODE_DISABLE_ARGS_PROCESSING=1 -DSTACK_SIZE=64 -DRT
 DEFINES_STANDARD = -DMODEL=sim_20261212_signal_01 -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0
 
-DEFINES = $(DEFINES_BUILD_ARGS) $(DEFINES_CUSTOM) $(DEFINES_OPTS) $(DEFINES_STANDARD)
+DEFINES = $(DEFINES_) $(DEFINES_BUILD_ARGS) $(DEFINES_CUSTOM) $(DEFINES_OPTS) $(DEFINES_SKIPFORSIL) $(DEFINES_STANDARD)
 
 ###########################################################################
 ## SOURCE FILES
 ###########################################################################
 
-SRCS = $(START_DIR)/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01.c
+SRCS = /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp $(START_DIR)/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01.c $(START_DIR)/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01_data.c /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/MW_ArduinoHWInit.cpp /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/io_wrappers.cpp /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/src/arduinoAVRScheduler.cpp
 
 MAIN_SRC = $(START_DIR)/sim_20261212_signal_01_ert_rtw/ert_main.c
 
@@ -205,7 +255,7 @@ ALL_SRCS = $(SRCS) $(MAIN_SRC)
 ## OBJECTS
 ###########################################################################
 
-OBJS = sim_20261212_signal_01.o
+OBJS = MW_arduino_digitalio.o sim_20261212_signal_01.o sim_20261212_signal_01_data.o MW_ArduinoHWInit.o io_wrappers.o arduinoAVRScheduler.o
 
 MAIN_OBJ = ert_main.o
 
@@ -221,7 +271,7 @@ PREBUILT_OBJS =
 ## LIBRARIES
 ###########################################################################
 
-LIBS = 
+LIBS = $(SSLIB_PATH)/MW_RebuildSrc_Core.o
 
 ###########################################################################
 ## SYSTEM LIBRARIES
@@ -237,50 +287,114 @@ SYSTEM_LIBS =
 # C Compiler
 #---------------
 
+CFLAGS_SKIPFORSIL = -mmcu=atmega328p -DF_CPU=16000000L -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -D_RUNONTARGETHARDWARE_BUILD_
 CFLAGS_BASIC = $(DEFINES) $(INCLUDES)
 
-CFLAGS += $(CFLAGS_BASIC)
+CFLAGS += $(CFLAGS_SKIPFORSIL) $(CFLAGS_BASIC)
 
 #-----------------
 # C++ Compiler
 #-----------------
 
+CPPFLAGS_SKIPFORSIL = -mmcu=atmega328p -DF_CPU=16000000L -DARDUINO_AVR_UNO -DARDUINO_ARCH_AVR -D_RUNONTARGETHARDWARE_BUILD_
 CPPFLAGS_BASIC = $(DEFINES) $(INCLUDES)
 
-CPPFLAGS += $(CPPFLAGS_BASIC)
+CPPFLAGS += $(CPPFLAGS_SKIPFORSIL) $(CPPFLAGS_BASIC)
+
+#---------------
+# C++ Linker
+#---------------
+
+CPP_LDFLAGS_ = -L"$(SLIB_PATH)"
+CPP_LDFLAGS_SKIPFORSIL = -mmcu=atmega328p 
+
+CPP_LDFLAGS += $(CPP_LDFLAGS_) $(CPP_LDFLAGS_SKIPFORSIL)
+
+#------------------------------
+# C++ Shared Library Linker
+#------------------------------
+
+CPP_SHAREDLIB_LDFLAGS_ = -L"$(SLIB_PATH)"
+CPP_SHAREDLIB_LDFLAGS_SKIPFORSIL = -mmcu=atmega328p 
+
+CPP_SHAREDLIB_LDFLAGS += $(CPP_SHAREDLIB_LDFLAGS_) $(CPP_SHAREDLIB_LDFLAGS_SKIPFORSIL)
+
+#-----------
+# Linker
+#-----------
+
+LDFLAGS_ = -L"$(SLIB_PATH)"
+LDFLAGS_SKIPFORSIL = -mmcu=atmega328p 
+
+LDFLAGS += $(LDFLAGS_) $(LDFLAGS_SKIPFORSIL)
+
+#--------------------------
+# Shared Library Linker
+#--------------------------
+
+SHAREDLIB_LDFLAGS_ = -L"$(SLIB_PATH)"
+SHAREDLIB_LDFLAGS_SKIPFORSIL = -mmcu=atmega328p 
+
+SHAREDLIB_LDFLAGS += $(SHAREDLIB_LDFLAGS_) $(SHAREDLIB_LDFLAGS_SKIPFORSIL)
 
 ###########################################################################
 ## INLINED COMMANDS
 ###########################################################################
 
+
+DERIVED_SRCS = $(subst .o,.dep,$(OBJS))
+
+build:
+
+%.dep:
+
+
+
+-include arduino_macros.mk
+-include codertarget_assembly_flags.mk
+-include *.dep
+
+
 ###########################################################################
 ## PHONY TARGETS
 ###########################################################################
 
-.PHONY : all build buildobj clean info prebuild download execute
+.PHONY : all build buildobj clean info prebuild postbuild download execute
 
 
-all : build
-	@echo $(call FORMAT_FOR_ECHO,### Successfully generated all binary outputs.)
+all : build postbuild
+	echo $(call FORMAT_FOR_ECHO,### Successfully generated all binary outputs.)
 
 
 build : prebuild $(PRODUCT)
 
 
-buildobj : prebuild $(OBJS) $(PREBUILT_OBJS)
-	@echo $(call FORMAT_FOR_ECHO,### Successfully generated all binary outputs.)
+buildobj : prebuild $(OBJS) $(PREBUILT_OBJS) $(LIBS)
+	echo $(call FORMAT_FOR_ECHO,### Successfully generated all binary outputs.)
 
 
 prebuild : 
 
 
-download : $(PRODUCT)
+postbuild : $(PRODUCT)
+	echo $(call FORMAT_FOR_ECHO,### Invoking postbuild tool Binary Converter ...)
+	$(OBJCOPY) $(OBJCOPYFLAGS_BIN)
+	echo $(call FORMAT_FOR_ECHO,### Done invoking postbuild tool.)
+	echo $(call FORMAT_FOR_ECHO,### Invoking postbuild tool Hex Converter ...)
+	$(OBJCOPY) $(OBJCOPYFLAGS_HEX)
+	echo $(call FORMAT_FOR_ECHO,### Done invoking postbuild tool.)
+
+
+download : postbuild
+	echo $(call FORMAT_FOR_ECHO,### Invoking postbuild tool Download ...)
+	$(DOWNLOAD) $(DOWNLOAD_FLAGS)
+	echo $(call FORMAT_FOR_ECHO,### Done invoking postbuild tool.)
 
 
 execute : download
-	@echo $(call FORMAT_FOR_ECHO,### Invoking postbuild tool Execute ...)
+	echo $(call FORMAT_FOR_ECHO,### Invoking postbuild tool Execute ...)
 	$(EXECUTE) $(EXECUTE_FLAGS)
-	@echo $(call FORMAT_FOR_ECHO,### Done invoking postbuild tool.)
+	echo $(call FORMAT_FOR_ECHO,### Done invoking postbuild tool.)
 
 
 ###########################################################################
@@ -291,10 +405,10 @@ execute : download
 # Create a standalone executable            
 #-------------------------------------------
 
-$(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
-	@echo $(call FORMAT_FOR_ECHO,### Creating standalone executable "$(PRODUCT)" ...)
-	$(LD) $(LDFLAGS) -o $(PRODUCT) $(OBJS) $(MAIN_OBJ) -Wl,--start-group $(SYSTEM_LIBS) $(TOOLCHAIN_LIBS) -Wl,--end-group
-	@echo $(call FORMAT_FOR_ECHO,### Created: "$(PRODUCT)")
+$(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(LIBS) $(MAIN_OBJ)
+	echo $(call FORMAT_FOR_ECHO,### Creating standalone executable "$(PRODUCT)" ...)
+	$(CPP_LD) $(CPP_LDFLAGS) -o $(PRODUCT) $(OBJS) $(MAIN_OBJ) $(LIBS) $(SYSTEM_LIBS) $(TOOLCHAIN_LIBS)
+	echo $(call FORMAT_FOR_ECHO,### Created: "$(PRODUCT)")
 
 
 ###########################################################################
@@ -313,28 +427,12 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : %.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : %.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : %.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : %.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : %.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : %.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : %.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : %.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(RELATIVE_PATH_TO_ANCHOR)/%.c
@@ -345,28 +443,12 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(RELATIVE_PATH_TO_ANCHOR)/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(RELATIVE_PATH_TO_ANCHOR)/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(START_DIR)/%.c
@@ -377,28 +459,28 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(START_DIR)/%.cc
+%.S.o : $(START_DIR)/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
+
+
+%.S.o : $(START_DIR)/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
+
+
+%.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/%.c
+	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+%.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/%.cpp
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(START_DIR)/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(START_DIR)/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/%.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.c
@@ -409,28 +491,12 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(MATLAB_ROOT)/rtw/c/src/%.c
@@ -441,28 +507,12 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/rtw/c/src/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/rtw/c/src/%.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/rtw/c/src/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(MATLAB_ROOT)/simulink/src/%.c
@@ -473,28 +523,12 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/simulink/src/%.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/simulink/src/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/simulink/src/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/simulink/src/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/simulink/src/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/simulink/src/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/simulink/src/%.C
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/simulink/src/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
 %.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.c
@@ -505,27 +539,15 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(MAIN_OBJ)
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.cc
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.s
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.cp
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+%.S.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.S
+	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.cxx
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.CPP
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.c++
-	$(CPP) $(CPPFLAGS) -o "$@" "$<"
-
-
-%.o : $(MATLAB_ROOT)/toolbox/simulink/blocks/src/%.C
+MW_arduino_digitalio.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
@@ -535,6 +557,22 @@ ert_main.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/ert_main.c
 
 sim_20261212_signal_01.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01.c
 	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+sim_20261212_signal_01_data.o : $(START_DIR)/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01_data.c
+	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+MW_ArduinoHWInit.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/MW_ArduinoHWInit.cpp
+	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+
+
+io_wrappers.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/io_wrappers.cpp
+	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+
+
+arduinoAVRScheduler.o : /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/src/arduinoAVRScheduler.cpp
+	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
 ###########################################################################
@@ -549,37 +587,41 @@ $(ALL_OBJS) : rtw_proj.tmw $(MAKEFILE)
 ###########################################################################
 
 info : 
-	@echo $(call FORMAT_FOR_ECHO,### PRODUCT = $(PRODUCT))
-	@echo $(call FORMAT_FOR_ECHO,### PRODUCT_TYPE = $(PRODUCT_TYPE))
-	@echo $(call FORMAT_FOR_ECHO,### BUILD_TYPE = $(BUILD_TYPE))
-	@echo $(call FORMAT_FOR_ECHO,### INCLUDES = $(INCLUDES))
-	@echo $(call FORMAT_FOR_ECHO,### DEFINES = $(DEFINES))
-	@echo $(call FORMAT_FOR_ECHO,### ALL_SRCS = $(ALL_SRCS))
-	@echo $(call FORMAT_FOR_ECHO,### ALL_OBJS = $(ALL_OBJS))
-	@echo $(call FORMAT_FOR_ECHO,### LIBS = $(LIBS))
-	@echo $(call FORMAT_FOR_ECHO,### MODELREF_LIBS = $(MODELREF_LIBS))
-	@echo $(call FORMAT_FOR_ECHO,### SYSTEM_LIBS = $(SYSTEM_LIBS))
-	@echo $(call FORMAT_FOR_ECHO,### TOOLCHAIN_LIBS = $(TOOLCHAIN_LIBS))
-	@echo $(call FORMAT_FOR_ECHO,### CFLAGS = $(CFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### LDFLAGS = $(LDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### SHAREDLIB_LDFLAGS = $(SHAREDLIB_LDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### CPPFLAGS = $(CPPFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### CPP_LDFLAGS = $(CPP_LDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### CPP_SHAREDLIB_LDFLAGS = $(CPP_SHAREDLIB_LDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### ARFLAGS = $(ARFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### MEX_CFLAGS = $(MEX_CFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### MEX_CPPFLAGS = $(MEX_CPPFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### MEX_LDFLAGS = $(MEX_LDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### MEX_CPPLDFLAGS = $(MEX_CPPLDFLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### DOWNLOAD_FLAGS = $(DOWNLOAD_FLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### EXECUTE_FLAGS = $(EXECUTE_FLAGS))
-	@echo $(call FORMAT_FOR_ECHO,### MAKE_FLAGS = $(MAKE_FLAGS))
+	echo $(call FORMAT_FOR_ECHO,### PRODUCT = $(PRODUCT))
+	echo $(call FORMAT_FOR_ECHO,### PRODUCT_TYPE = $(PRODUCT_TYPE))
+	echo $(call FORMAT_FOR_ECHO,### BUILD_TYPE = $(BUILD_TYPE))
+	echo $(call FORMAT_FOR_ECHO,### INCLUDES = $(INCLUDES))
+	echo $(call FORMAT_FOR_ECHO,### DEFINES = $(DEFINES))
+	echo $(call FORMAT_FOR_ECHO,### ALL_SRCS = $(ALL_SRCS))
+	echo $(call FORMAT_FOR_ECHO,### ALL_OBJS = $(ALL_OBJS))
+	echo $(call FORMAT_FOR_ECHO,### LIBS = $(LIBS))
+	echo $(call FORMAT_FOR_ECHO,### MODELREF_LIBS = $(MODELREF_LIBS))
+	echo $(call FORMAT_FOR_ECHO,### SYSTEM_LIBS = $(SYSTEM_LIBS))
+	echo $(call FORMAT_FOR_ECHO,### TOOLCHAIN_LIBS = $(TOOLCHAIN_LIBS))
+	echo $(call FORMAT_FOR_ECHO,### ASFLAGS = $(ASFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### CFLAGS = $(CFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### LDFLAGS = $(LDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### SHAREDLIB_LDFLAGS = $(SHAREDLIB_LDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### CPPFLAGS = $(CPPFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### CPP_LDFLAGS = $(CPP_LDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### CPP_SHAREDLIB_LDFLAGS = $(CPP_SHAREDLIB_LDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### ARFLAGS = $(ARFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### MEX_CFLAGS = $(MEX_CFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### MEX_CPPFLAGS = $(MEX_CPPFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### MEX_LDFLAGS = $(MEX_LDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### MEX_CPPLDFLAGS = $(MEX_CPPLDFLAGS))
+	echo $(call FORMAT_FOR_ECHO,### OBJCOPYFLAGS_BIN = $(OBJCOPYFLAGS_BIN))
+	echo $(call FORMAT_FOR_ECHO,### OBJCOPYFLAGS_HEX = $(OBJCOPYFLAGS_HEX))
+	echo $(call FORMAT_FOR_ECHO,### DOWNLOAD_FLAGS = $(DOWNLOAD_FLAGS))
+	echo $(call FORMAT_FOR_ECHO,### EXECUTE_FLAGS = $(EXECUTE_FLAGS))
+	echo $(call FORMAT_FOR_ECHO,### MAKE_FLAGS = $(MAKE_FLAGS))
 
 
 clean : 
 	$(ECHO) "### Deleting all derived files ..."
 	$(RM) $(PRODUCT)
 	$(RM) $(ALL_OBJS)
+	$(RM) *.dep
 	$(ECHO) "### Deleted all derived files."
 
 

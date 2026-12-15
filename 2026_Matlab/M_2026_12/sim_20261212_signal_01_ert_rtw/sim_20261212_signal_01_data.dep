@@ -1,0 +1,32 @@
+sim_20261212_signal_01_data.o: \
+ /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01_data.c \
+ /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01.h \
+ /usr/local/MATLAB/R2026b/simulink/include/rtw_continuous.h \
+ /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/rtwtypes.h \
+ /usr/local/MATLAB/R2026b/simulink/include/rtw_solver.h \
+ /usr/local/MATLAB/R2026b/simulink/include/rtw_continuous.h \
+ /home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/MW_target_hardware_resources.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h \
+ /home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h
+
+/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/sim_20261212_signal_01.h:
+
+/usr/local/MATLAB/R2026b/simulink/include/rtw_continuous.h:
+
+/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/rtwtypes.h:
+
+/usr/local/MATLAB/R2026b/simulink/include/rtw_solver.h:
+
+/usr/local/MATLAB/R2026b/simulink/include/rtw_continuous.h:
+
+/home/bexin/Workspace/Matlab_Projects/2026_Matlab/M_2026_12/sim_20261212_signal_01_ert_rtw/MW_target_hardware_resources.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include/arduinoAVRScheduler.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/Arduino.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/cores/arduino/binary.h:
+
+/home/bexin/Documents/MATLAB/SupportPackages/R2026b/3P.instrset/arduinoide.instrset/aCLI/data/packages/arduino/hardware/avr/1.8.3/variants/standard/pins_arduino.h:
